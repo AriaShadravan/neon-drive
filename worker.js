@@ -7,7 +7,6 @@ const gameHTML = `<!DOCTYPE html>
 	<title>Neon Drive: Infinite Edge</title>
 	<style>
 		@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
-
 		:root {
 			--bg-color: #050510;
 			--neon-blue: #00f3ff;
@@ -17,7 +16,6 @@ const gameHTML = `<!DOCTYPE html>
 			--text-main: #ffffff;
 			--panel-bg: rgba(10, 10, 30, 0.88);
 		}
-
 		*, *::before, *::after {
 			margin: 0;
 			padding: 0;
@@ -25,7 +23,6 @@ const gameHTML = `<!DOCTYPE html>
 			font-family: 'Orbitron', sans-serif;
 			-webkit-tap-highlight-color: transparent;
 		}
-
 		html, body {
 			width: 100%;
 			height: 100vh;
@@ -36,7 +33,6 @@ const gameHTML = `<!DOCTYPE html>
 			user-select: none;
 			-webkit-user-select: none;
 		}
-
 		body {
 			display: flex;
 			justify-content: center;
@@ -44,7 +40,6 @@ const gameHTML = `<!DOCTYPE html>
 			background-image: radial-gradient(circle at center, #111122 0%, #000000 100%);
 			touch-action: none;
 		}
-
 		#gameCanvas {
 			display: none;
 			position: fixed;
@@ -54,7 +49,6 @@ const gameHTML = `<!DOCTYPE html>
 			background: linear-gradient(to bottom, #020205, #0a0a2a);
 			touch-action: none;
 		}
-
 		.panel {
 			position: fixed;
 			top: 50%;
@@ -84,25 +78,28 @@ const gameHTML = `<!DOCTYPE html>
 			transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
 			pointer-events: none;
 		}
-
-		.panel::-webkit-scrollbar { width: 5px; }
-		.panel::-webkit-scrollbar-track { background: transparent; }
-		.panel::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 5px; }
-
+		.panel::-webkit-scrollbar {
+			width: 5px;
+		}
+		.panel::-webkit-scrollbar-track {
+			background: transparent;
+		}
+		.panel::-webkit-scrollbar-thumb {
+			background: var(--neon-blue);
+			border-radius: 5px;
+		}
 		.panel.active {
 			transform: translate(-50%, -50%) scale(1);
 			opacity: 1;
 			visibility: visible;
 			pointer-events: auto;
 		}
-
 		#leaderboardPanel {
 			width: min(92vw, 480px);
 			display: flex;
 			flex-direction: column;
 			overflow: hidden;
 		}
-
 		h1 {
 			font-size: clamp(1.7rem, 6vw, 2.5rem);
 			margin-bottom: 6px;
@@ -111,14 +108,12 @@ const gameHTML = `<!DOCTYPE html>
 			letter-spacing: 2px;
 			line-height: 1.2;
 		}
-
 		.subtitle {
 			color: var(--neon-blue);
 			font-size: clamp(0.72rem, 2.8vw, 0.9rem);
 			margin-bottom: clamp(18px, 4vw, 25px);
 			letter-spacing: 1px;
 		}
-
 		h2 {
 			font-size: clamp(1.2rem, 4.5vw, 1.75rem);
 			margin-bottom: clamp(14px, 3.5vw, 22px);
@@ -127,12 +122,10 @@ const gameHTML = `<!DOCTYPE html>
 			line-height: 1.3;
 			flex-shrink: 0;
 		}
-
 		.leaderboard-title {
 			color: var(--neon-green);
 			text-shadow: 0 0 10px var(--neon-green);
 		}
-
 		.input-group {
 			position: relative;
 			margin-bottom: 14px;
